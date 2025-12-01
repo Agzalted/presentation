@@ -1,210 +1,343 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-	<title>Shower Presentation Engine</title>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<link rel="stylesheet" href="node_modules/@shower/ribbon/styles/styles.css">
-	<style>
-		.shower {
-			--slide-ratio: calc(16 / 9);
-		}
-	</style>
+  <meta charset="utf-8" />
+  <title>История компании NVIDIA — Shower</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <!-- Стандартная тема Ribbon, но мы её переопределяем -->
+  <link rel="stylesheet" href="node_modules/@shower/ribbon/styles/styles.css">
+
+  <style>
+    :root{
+      --page-bg: #111827;   /* фон под слайдами (list-режим) */
+      --slide-bg: #ffffff;  /* фон самих слайдов */
+      --accent:   #16a34a;  /* зелёный NVIDIA */
+      --muted:    #6b7280;
+    }
+
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* тёмный фон всей «сцены» */
+    .shower{
+      --slide-ratio: calc(16 / 9);
+      background: var(--page-bg);
+    }
+
+    /* карточка-слайд, размеры остаются как в Ribbon */
+    .slide{
+      position: relative;
+      background: var(--slide-bg);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.5);
+      padding: 50px 70px;
+      box-sizing: border-box;
+    }
+
+    /* несколько слайдов с рамкой */
+    #s2, #s4, #s6, #s8{
+      border: 3px solid rgba(22,163,74,.85);
+    }
+
+    /* ограничение ширины контента */
+    .slide > *{
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* заголовки и текст */
+    h2{
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    h3{
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 20px;
+      color: #064e3b;
+    }
+
+    p{
+      font-size: 16px;
+      line-height: 1.6;
+      color: #111827;
+    }
+
+    p.lead{
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    p.small{
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    ul{
+      padding-left: 22px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    li{ margin-bottom: 6px; }
+
+    strong{ color: #065f46; }
+
+    /* Номера слайдов: зелёный кружок вместо красной закладки */
+    .slide::after{
+      content: counter(slide);
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(22,163,74,.6);
+    }
+    /* отключаем треугольник-«хвостик» у закладки */
+    .slide::before{
+      content: none !important;
+    }
+
+    /* первый слайд — чуть более «геройский» */
+    #s1{
+      background: linear-gradient(135deg, #d1fae5, #f0fdf4);
+      text-align: center;
+    }
+    #s1 h2{
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    #s1 p.lead{
+      font-size: 20px;
+    }
+    #s1 p.small{
+      margin-top: 18px;
+    }
+
+    /* caption по центру */
+    .caption{
+      text-align: center;
+    }
+
+    /* две колонки */
+    .columns.two{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+    .columns.two p{
+      color: var(--muted);
+    }
+
+    /* Таймлайн для ключевых этапов */
+    .timeline{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .timeline .step{
+      flex: 1 1 200px;
+      background: #f9fafb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 2px solid rgba(22,163,74,.55);
+      box-shadow: 0 8px 22px rgba(0,0,0,.08);
+    }
+    .timeline .year{
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 18px;
+    }
+    .timeline .txt{
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* адаптив */
+    @media (max-width:900px){
+      .slide{
+        padding: 32px 20px;
+      }
+      .columns.two{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body class="shower list">
 
-	<header class="caption">
-		<h1>Shower Presentation Engine</h1>
-		<p>Yours Truly, Famous Inc.</p>
-	</header>
+  <header class="caption">
+    <h1>История компании NVIDIA</h1>
+    <p>Волкова Анна — ИУ3-31М</p>
+  </header>
 
-	<section class="slide" id="cover">
-		<h2>Shower Presentation Engine</h2>
-		<p>Brought to you by <a href="https://pepelsbey.net">Vadim Makeev</a></p>
-		<figure>
-			<img class="cover" src="pictures/cover.jpg" alt="Hands on the orange typewriter in a park">
-			<figcaption class="copyright right white">
-				<a href="https://fiftyfootshadows.net">© John Carey</a>
-			</figcaption>
-		</figure>
-		<style>
-			#cover h2 {
-				margin: 30px 0 0;
-				color: white;
-				text-align: center;
-				font-size: 70px;
-			}
+  <!-- 1. Титул -->
+  <section class="slide" id="s1">
+    <h2>История компании NVIDIA</h2>
+    <p class="lead">От первых графических ускорителей до лидера рынка GPU и ИИ</p>
+    <p class="small">Волкова Анна — ИУ3-31М</p>
+  </section>
 
-			#cover p {
-				margin: 10px 0 0;
-				text-align: center;
-				color: white;
-				font-style: italic;
-				font-size: 20px;
-			}
+  <!-- 2. Зарождение -->
+  <section class="slide" id="s2">
+    <h2>Зарождение NVIDIA: команда и первые шаги</h2>
+    <p>Компания NVIDIA была основана 5 апреля 1993 года тремя инженерами с опытом работы в LSI Logic, AMD и Sun Microsystems.</p>
+    <ul>
+      <li>С самого начала фокус на 3D-графике и игровых приложениях.</li>
+      <li>Работа с массовым рынком ПК и игровых консолей.</li>
+      <li>Название «NVIDIA» произошло от искажённой латинской «invidia», что означает «зависть».</li>
+    </ul>
+  </section>
 
-			#cover p a {
-				color: white;
-			}
-		</style>
-	</section>
+  <!-- 3. NV1 -->
+  <section class="slide" id="s3">
+    <h2>NV1: первый крупный продукт</h2>
+    <p>NV1 объединял 2D/3D-ускорение, звук и поддержку геймпада, но использовал квадратичные текстуры, плохо совместимые с растущими стандартами треугольной геометрии.</p>
+    <p>Из-за слабой поддержки игр и высоких затрат NVIDIA к 1996 году оказалась на грани банкротства, однако контракт с Sega помог компании удержаться на плаву.</p>
+    <p class="lead">Ключевой вывод — необходимость следовать стандартам DirectX и OpenGL, что стало краеугольным камнем дальнейшей стратегии развития.</p>
+  </section>
 
-	<section class="slide">
-		<h2>Shower key features</h2>
-		<ol>
-			<li>Built on HTML, CSS and JavaScript</li>
-			<li>Works in all modern browsers</li>
-			<li>Themes are separated from engine</li>
-			<li>Fully keyboard accessible</li>
-			<li>Printable to PDF</li>
-		</ol>
-		<p class="note">Shower ['ʃəuə] noun. A person or thing that shows.</p>
-	</section>
+  <!-- 4. Эра RIVA (с рамкой) -->
+  <section class="slide" id="s4">
+    <h2>Эра RIVA</h2>
 
-	<section class="slide">
-		<h2>Plain text on your slides</h2>
-		<p>Lorem ipsum dolor sit amet, consectetur <a href="#4">adipisicing</a> elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, <em>quis nostrud</em> exercitation ullamco laboris <strong>nisi ut aliquip</strong> ex ea commodo consequat. Duis aute irure <i>dolor</i> in reprehenderit in voluptate velit esse cillum <b>dolore</b> eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in <code>&lt;culpa&gt;</code> qui officia deserunt mollit anim id est laborum.</p>
-	</section>
+    <div class="columns.two">
+      <div>
+        <h3>RIVA 128 и поддержка DirectX</h3>
+        <p>Выпущенная в 1997 году RIVA 128 предложила выдающуюся производительность и полную совместимость с DirectX, завоевав доверие OEM-партнёров и расширив клиентскую базу NVIDIA.</p>
+      </div>
+      <div>
+        <h3>Прорыв с RIVA TNT</h3>
+        <p>В 1998 году RIVA TNT внедрила два текстурных блока, улучшив качество графики и скорость рендеринга, что позволило NVIDIA уверенно конкурировать с лидерами рынка.</p>
+      </div>
+    </div>
 
-	<section class="slide">
-		<h2>Two columns if you like</h2>
-		<div class="columns two">
-			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
-			<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
-		</div>
-	</section>
+    <p style="margin-top:18px;">Успех серии RIVA обеспечил компании финансовую устойчивость и технический фундамент для создания революционного GeForce&nbsp;256.</p>
+  </section>
 
-	<section class="slide">
-		<h2>All kind of lists</h2>
-		<ol>
-			<li>Simple lists are marked with bullets</li>
-			<li>Ordered lists begin with a number</li>
-			<li>You can even nest lists one inside another
-				<ul>
-					<li>Or mix their types</li>
-					<li>But do not go too far</li>
-					<li>Otherwise audience will be bored</li>
-				</ul>
-			</li>
-			<li>Look, seven rows exactly!</li>
-		</ol>
-	</section>
+  <!-- 5. GeForce 256 -->
+  <section class="slide" id="s5">
+    <h2>Технический прорыв GeForce 256: введение GPU</h2>
+    <p>GeForce 256 стал первым графическим процессором, официально названным GPU. Интеграция блока Transform &amp; Lighting разгрузила CPU и открыла новую эру параллельных графических вычислений.</p>
+    <p class="lead">GeForce 256 установил новый стандарт производительности и задал тренд развития графических процессоров на многие годы вперёд.</p>
+    <p class="small">Источник: AnandTech, 1999.</p>
+  </section>
 
-	<section class="slide">
-		<h2>Serious citations</h2>
-		<figure>
-			<blockquote>
-				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
-			</blockquote>
-			<figcaption>Marcus Tullius Cicero</figcaption>
-		</figure>
-	</section>
+  <!-- 6. Ключевые этапы (таймлайн с рамками) -->
+  <section class="slide" id="s6">
+    <h2>Ключевые этапы расширения NVIDIA и продуктов</h2>
 
-	<section class="slide">
-		<h2>Code samples</h2>
-		<pre>
-			<code>&lt;!DOCTYPE html&gt;</code>
-			<code class="mark">&lt;html lang="en"&gt;</code>
-			<code><mark>&lt;head&gt;</mark> <span class="comment">&lt;!--Comment--&gt;</span></code>
-			<code>	&lt;title&gt;Shower&lt;/title&gt;</code>
-			<code>	&lt;meta charset="<mark class="important">UTF-8</mark>"&gt;</code>
-			<code>	&lt;link rel="stylesheet" href="screen.css"&gt;</code>
-			<code><mark>&lt;/head&gt;</mark></code>
-		</pre>
-	</section>
+    <div class="timeline">
+      <div class="step">
+        <div class="year">1993 год</div>
+        <div class="txt">Основание NVIDIA и выпуск первых графических процессоров для персональных компьютеров.</div>
+      </div>
+      <div class="step">
+        <div class="year">Начало 2000-х</div>
+        <div class="txt">Выход серии GeForce, которая вывела качество игровой графики на новый уровень.</div>
+      </div>
+      <div class="step">
+        <div class="year">2010 год</div>
+        <div class="txt">Развитие архитектуры CUDA для ускорения вычислений на GPU.</div>
+      </div>
+      <div class="step">
+        <div class="year">2016 год</div>
+        <div class="txt">Активное внедрение технологий искусственного интеллекта и глубокого обучения в продукты NVIDIA.</div>
+      </div>
+      <div class="step">
+        <div class="year">Современный этап</div>
+        <div class="txt">Расширение деятельности в сферах автопилота, HPC и дата-центров на базе GPU и ИИ.</div>
+      </div>
+    </div>
+  </section>
 
-	<section class="slide">
-		<h2>Even tables</h2>
-		<table>
-		<tr>
-			<th scope="col">Locavore</th>
-			<th>Umami</th>
-			<th>Helvetica</th>
-			<th>Vegan</th>
-		</tr>
-		<tr>
-			<th scope="row">Fingerstache</th>
-			<td>Kale</td>
-			<td>Chips</td>
-			<td>Keytar</td>
-		</tr>
-		<tr>
-			<th scope="row">Sriracha</th>
-			<td>Gluten-free</td>
-			<td>Ennui</td>
-			<td>Keffiyeh</td>
-		</tr>
-		<tr>
-			<th scope="row">Thundercats</th>
-			<td>Jean</td>
-			<td>Shorts</td>
-			<td>Biodiesel</td>
-		</tr>
-		<tr>
-			<th scope="row">Terry</th>
-			<td>Richardson</td>
-			<td>Swag</td>
-			<td>Blog</td>
-		</tr>
-		</table>
-		<p>It’s good to have information organized.</p>
-	</section>
+  <!-- 7. CUDA и рост экосистемы -->
+  <section class="slide" id="s7">
+    <h2>2006: запуск CUDA и рост экосистемы</h2>
 
-	<section class="slide" id="picture">
-		<h2>Pictures</h2>
-		<figure>
-			<img class="cover" src="pictures/picture.jpg" alt="Orange typewriter on a wooden table close-up">
-			<figcaption class="copyright right white">
-				<a href="https://fiftyfootshadows.net">© John Carey</a>
-			</figcaption>
-		</figure>
-		<style>
-			#picture h2 {
-				color: white;
-			}
-		</style>
-	</section>
+    <div class="columns.two">
+      <div>
+        <h3>2006: запуск CUDA</h3>
+        <p>Платформа CUDA открыла GPU для общенаучных задач, позволив существенно ускорить физические, финансовые и медицинские вычисления.</p>
+      </div>
+      <div>
+        <h3>Рост экосистемы</h3>
+        <p>Появились новые инструменты и библиотеки, упрощающие разработку параллельных программ и расширяющие круг специалистов, использующих GPU.</p>
+      </div>
+    </div>
 
-	<section class="slide">
-		<h2 class="shout shrink">You can even shout this way</h2>
-	</section>
+    <h3>Расширение рынков и основа для ИИ</h3>
+    <p>CUDA обеспечила рост применения GPU в исследовательских и прикладных областях за пределами графики и стала фундаментом для развития глубокого обучения и высокопроизводительных вычислений в науке.</p>
+  </section>
 
-	<section class="slide">
-		<h2>Inner navigation</h2>
-		<ol>
-			<li>Lets you reveal list items one by one</li>
-			<li class="next">To keep some key points</li>
-			<li class="next">In secret from audience</li>
-			<li class="next">But it will work only once</li>
-			<li class="next">Nobody wants to see the same joke twice</li>
-		</ol>
-	</section>
+  <!-- 8. Эра ИИ и суперкомпьютеров (с рамкой) -->
+  <section class="slide" id="s8">
+    <h2>Эра искусственного интеллекта и суперкомпьютеров</h2>
 
-	<section class="slide" id="see-more">
-		<h2 class="shout">
-			<img src="pictures/logo.svg" alt="Shower logo">
-			<a href="https://github.com/shower/shower">See more on GitHub</a>
-		</h2>
-		<style>
-			#see-more h2 {
-				font-size: 100px
-			}
+    <div class="columns.two">
+      <div>
+        <h3>Ускорители Tesla и их наследники</h3>
+        <p>Линейки Tesla, а затем A100, H100 и Blackwell обеспечивают вычислительную мощь для систем искусственного интеллекта и центров обработки данных.</p>
+      </div>
+      <div>
+        <h3>Платформенные решения NVIDIA</h3>
+        <p>NVIDIA DRIVE, Clara и Omniverse формируют экосистемы для автономного транспорта, медицины и виртуальных миров.</p>
+      </div>
+    </div>
 
-			#see-more img {
-				width: 0.72em;
-				height: 0.72em;
-			}
-		</style>
-	</section>
+    <h3>Укрепление позиций в суперкомпьютерах</h3>
+    <p>Покупка Mellanox усилила контроль NVIDIA над высокоскоростными сетями, критически важными для масштабных суперкомпьютерных систем.</p>
+  </section>
 
-	<footer class="badge">
-		<a href="https://github.com/shower/shower">Fork me on GitHub</a>
-	</footer>
+  <!-- 9. Рост и влияние + вывод -->
+  <section class="slide" id="s9">
+    <h2>Рост и влияние NVIDIA на рынок ИИ и HPC</h2>
+    <p>Взрывной рост выручки NVIDIA коррелирует с увеличением спроса на GPU в сфере искусственного интеллекта и центров обработки данных.</p>
+    <p class="lead">Компания превратилась в ключевого поставщика технологий для обучения нейросетей и проведения научных исследований в области высокопроизводительных вычислений.</p>
+    <p class="small">Источник: финансовые отчёты NVIDIA, 2023.</p>
 
-	<div class="progress"></div>
+    <h3>Итоги технологического лидерства NVIDIA</h3>
+    <ul>
+      <li>Путь от неудачи NV1 до лидерства на рынке GPU и ИИ-решений.</li>
+      <li>Стратегия инноваций и ориентация на индустриальные стандарты DirectX, OpenGL и CUDA.</li>
+      <li>Фокус на экосистемах ИИ, суперкомпьютерах и дата-центрах вывел NVIDIA на вершину цифровой индустрии.</li>
+    </ul>
+  </section>
 
-	<script src="node_modules/@shower/core/dist/shower.js"></script>
-	<!-- Copyright © 3000 Yours Truly, Famous Inc. -->
+  <!-- 10. Вопросы -->
+  <section class="slide" id="s10">
+    <h2>Вопросы?</h2>
+    <p>Спасибо за внимание.</p>
+  </section>
 
+  <footer class="badge">
+    <a href="https://github.com/shower/shower" target="_blank" rel="noopener">
+      Shower — презентации на HTML
+    </a>
+  </footer>
+
+  <div class="progress"></div>
+
+  <script src="node_modules/@shower/core/dist/shower.js"></script>
 </body>
 </html>
